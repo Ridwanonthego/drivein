@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shankweiler's Drive-In</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Oswald', 'sans-serif'],
+            'display': ['Bebas Neue', 'cursive'],
+          },
+          colors: {
+            'brand-bg': '#FDF6E3',
+            'brand-text': '#2E2E2E',
+            'brand-red': '#D72C2C',
+            'brand-blue': '#3A86FF',
+            'brand-yellow': '#FFC700',
+          },
+          boxShadow: {
+            'hard': '5px 5px 0px #2E2E2E',
+            'hard-sm': '3px 3px 0px #2E2E2E',
+            'hard-lg': '8px 8px 0px #2E2E2E',
+          },
+        }
+      }
+    }
+  </script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.1.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.8.2"
+  }
+}
+</script>
+<style>
+  .halftone-dot-blue {
+    background-color: #3A86FF;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.2) 1px, transparent 0);
+    background-size: 6px 6px;
+  }
+  .halftone-dot-yellow {
+    background-color: #FFC700;
+    background-image: radial-gradient(rgba(46, 46, 46, 0.2) 1px, transparent 0);
+    background-size: 6px 6px;
+  }
+
+  .duotone-wrapper {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+    border: 3px solid #2E2E2E;
+  }
+  .duotone-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: #D72C2C; /* brand-red */
+    mix-blend-mode: multiply;
+    opacity: 0.9;
+  }
+  .duotone-wrapper.blue::after {
+    background-color: #3A86FF; /* brand-blue */
+    mix-blend-mode: darken;
+  }
+  .duotone-wrapper img {
+    filter: grayscale(1) contrast(1.2);
+    background-color: #FDF6E3; /* brand-bg */
+  }
+</style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-brand-bg text-brand-text font-sans antialiased">
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
